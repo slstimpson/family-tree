@@ -4,7 +4,7 @@
 <body><form><img class="lg" src="icon-192.png" alt="SLS" width="112" height="112"><h1>Our family tree</h1><p>Welcome. Enter the family password to explore our history. Please keep the password within the family.</p><label for="p">Family password</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
 <label class="ck"><input type="checkbox" id="s">Show password</label><label class="ck"><input type="checkbox" id="r">Remember me on this device</label><p class="nt">Use this option only on a private device.</p><button>Open the tree</button><p id="m" role="status"></p></form>
 <script>{
-let C={"salt":"Nfx8g/Mi50S4LRpIZxoFRg==","n":1000000,"map":"6a992512e4894481bdb8a0b599d83332"};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),q=s=>document.querySelector(s),dec=new TextDecoder();
+let C={"salt":"Nfx8g/Mi50S4LRpIZxoFRg==","n":1000000,"map":"a156040502ec488c8fef42a57e2808ab"};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),q=s=>document.querySelector(s),dec=new TextDecoder();
 const open=async(k,name,id)=>{const r=await fetch('d/'+id+'.bin');if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode(name)},k,b.subarray(12))};
 const enter=async(raw,remembered)=>{const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const map=JSON.parse(dec.decode(await open(k,'map',C.map)));const urls=new Map();
  const url=(n,t)=>{if(!urls.has(n))urls.set(n,open(k,n,map[n]).then(b=>URL.createObjectURL(new Blob([b],{type:t||'image/jpeg'}))).catch(e=>{urls.delete(n);throw e}));return urls.get(n)};
